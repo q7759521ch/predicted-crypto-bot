@@ -1,0 +1,13 @@
+{
+  "name": "predicted-crypto-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Steady Turtle: low-exposure crypto perpetuals paper-trading bot for predicted.gg",
+  "scripts": {
+    "test": "node test/strategy.test.ts",
+    "backtest": "node scripts/backtest.ts 30",
+    "bot": "node src/bot.ts"
+  },
+  "engines": { "node": ">=22.18" }
+}
