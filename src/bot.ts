@@ -100,7 +100,10 @@ async function tick(venue: Venue, state: State): Promise<void> {
     }
 
     const deltaNotional = Math.abs(deltaWeight) * equity;
-    const qty = deltaNotional / price;
+    // Venue quantity steps (SOL rejected finer sizes): floor to step.
+    const step = sig.symbol.startsWith("BTC") ? 0.001 : 0.01;
+    const qty = Math.floor(deltaNotional / price / step) * step;
+    if (qty <= 0) continue;
     const side = deltaWeight > 0 ? "buy" : "sell";
     state.counter += 1;
     const clientOrderId = `mf1.${COMMIT8}.${state.counter}`;
@@ -109,7 +112,7 @@ async function tick(venue: Venue, state: State): Promise<void> {
       symbol: sig.symbol,
       asset_class: "crypto" as const,
       side: side as "buy" | "sell",
-      qty: qty.toFixed(6),
+      qty: qty.toFixed(3),
       type: "market" as const,
       time_in_force: "gtc" as const,
     };
