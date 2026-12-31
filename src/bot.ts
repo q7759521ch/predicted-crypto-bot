@@ -111,7 +111,7 @@ async function tick(venue: Venue, state: State): Promise<void> {
       side: side as "buy" | "sell",
       qty: qty.toFixed(6),
       type: "market" as const,
-      time_in_force: "ioc" as const,
+      time_in_force: "gtc" as const,
     };
     if (DRY_RUN) {
       log(`DRY ${clientOrderId} ${side} ${order.qty} ${sig.symbol} (~$${deltaNotional.toFixed(0)}) target w=${target.toFixed(3)}`);

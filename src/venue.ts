@@ -24,7 +24,7 @@ export interface OrderRequest {
   qty: string;
   type: "market" | "limit";
   limit_price?: string;
-  time_in_force: "gtc" | "ioc";
+  time_in_force: "gtc" | "day";
   position_effect?: "open" | "close";
 }
 
