@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { capGross, ema, realizedVol, rsi, signalFor, MAX_GROSS_WEIGHT, type Candle } from "../src/strategy.ts";
 import { bindNonce } from "../scripts/bind.ts";
+import { parsePositions } from "../src/venue.ts";
 
 function series(closes: number[]): Candle[] {
   return closes.map((c, i) => ({ t: i * 3600_000, c }));
@@ -36,5 +37,13 @@ const nonce = bindNonce("predicted-crypto-week-02", "acct-1", "agent-1");
 assert.match(nonce, /^mf1:[a-z2-7]{40}$/);
 assert.equal(nonce, bindNonce("predicted-crypto-week-02", "acct-1", "agent-1"));
 assert.notEqual(nonce, bindNonce("predicted-crypto-week-02", "acct-2", "agent-1"));
+
+// Positions parsing: live API wraps as { items: [...] }; legacy shapes too.
+const pos = [{ symbol: "SOL-PERP.HYPERLIQUID", qty: "146.8", avg_cost: "61.17" }];
+assert.deepEqual(parsePositions({ items: pos }), pos);
+assert.deepEqual(parsePositions({ positions: pos }), pos);
+assert.deepEqual(parsePositions(pos), pos);
+assert.deepEqual(parsePositions({}), []);
+assert.deepEqual(parsePositions(null), []);
 
 console.log("all strategy tests passed");

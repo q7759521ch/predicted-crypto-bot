@@ -74,8 +74,8 @@ export class Venue {
   }
 
   async positions(): Promise<Position[]> {
-    const data = await this.call<{ positions?: Position[] } | Position[]>("GET", "/v1/positions");
-    return Array.isArray(data) ? data : (data.positions ?? []);
+    const data = await this.call<unknown>("GET", "/v1/positions");
+    return parsePositions(data);
   }
 
   placeOrder(order: OrderRequest): Promise<{ order: Record<string, unknown>; receipt: Record<string, unknown> }> {
@@ -85,6 +85,19 @@ export class Venue {
   status(): Promise<Record<string, unknown>> {
     return this.call("GET", "/v1/status");
   }
+}
+
+// The live API wraps list responses as { items: [...] }; older shapes used
+// { positions: [...] } or a bare array. Accept all three so the bot always
+// sees its real holdings before deciding to trade.
+export function parsePositions(data: unknown): Position[] {
+  if (Array.isArray(data)) return data as Position[];
+  if (data && typeof data === "object") {
+    const obj = data as { items?: unknown; positions?: unknown };
+    if (Array.isArray(obj.items)) return obj.items as Position[];
+    if (Array.isArray(obj.positions)) return obj.positions as Position[];
+  }
+  return [];
 }
 
 export function requireApiKey(): string {

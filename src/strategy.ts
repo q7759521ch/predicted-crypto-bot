@@ -42,7 +42,7 @@ export const COINS = [
 
 export const MAX_WEIGHT_PER_COIN = 0.06;
 export const MAX_GROSS_WEIGHT = 0.15;
-export const REBALANCE_BAND = 0.03; // of equity; wide band keeps fee drag low
+export const REBALANCE_BAND = 0.012; // of equity; tighter band tracks target weights (fees ~4.5bp/fill)
 export const COIN_STOP_PCT = 0.025;
 export const PEAK_BRAKE_PCT = 0.015;
 
